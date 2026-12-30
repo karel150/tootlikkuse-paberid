@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="et"><head><meta charset="utf-8">
+<title>Tootlikkuse paberid</title>
+<meta name="claude:search" content="Eestikeelne ülevaade IMF-i, Maailmapanga, OECD, Euroopa Komisjoni, JRC, Eesti Panga ja RePEci uutest tootlikkuse-teemalistest paberitest. Otsi, filtreeri asutuse ja teema järgi ning ava originaalid. Tumeroheline päis avaldamiste ajajoonega, all paberite nimekiri ülevaadete kaupa. Research paper digest, reading list, productivity literature tracker.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&family=Inter:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#071f1b);--ink:light-dark(#10231f,#eaf3ee);--dim:light-dark(#4b605a,#a5bcb4);--line:light-dark(#c9d6d1,#24453e);--deep:light-dark(#00463c,#003a32);--link:light-dark(#00594c,#d2ecab);--note:light-dark(#e6f5c8,#1d4237)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.in{max-width:1160px;margin:auto}
+header{background:var(--deep);color:#fff}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;font-weight:700;line-height:1.1;margin:0;overflow-wrap:break-word}
+h1{font-size:clamp(34px,5vw,52px)}header p{margin:12px 0 28px;max-width:62ch;color:#e6f5c8}
+.rida{display:grid;grid-template-columns:148px minmax(0,1fr);align-items:end;border-bottom:1px solid #ffffff40;min-height:44px}
+.rida b{padding-bottom:6px;font-weight:600;font-size:15px}
+.telg{position:relative;height:100%;margin-right:16px}
+.telg i{position:absolute;bottom:6px;display:flex;flex-direction:column;gap:3px}
+.telg s{width:13px;height:13px;border-radius:50%;border:2px solid #e6f5c8}.telg s.o{background:#e6f5c8}
+.ots{display:flex;justify-content:space-between;padding:6px 0 0 148px;font-size:14px;color:#e6f5c8}
+.filter{display:grid;gap:14px;padding-bottom:0}
+input{width:100%;height:48px;padding:0 14px;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--dim);border-radius:4px}
+.nupud{display:flex;flex-wrap:wrap;gap:8px}
+button{min-height:44px;padding:0 14px;font:inherit;font-size:15px;color:inherit;background:none;border:1px solid var(--line);border-radius:4px;cursor:pointer}
+button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+:focus-visible{outline:3px solid #ff6f59;outline-offset:2px}
+section{margin-bottom:48px}h2{font-size:28px;padding-bottom:12px;border-bottom:2px solid var(--ink)}
+article{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 24px;padding:20px 0;border-bottom:1px solid var(--line)}
+article>div:first-child{font-size:14px;color:var(--dim)}article>div:first-child b{display:block;font-size:16px;color:var(--ink)}
+h3{font-size:19px;line-height:1.25}h3.o{font-size:25px}h3 a{color:var(--link);text-underline-offset:3px;text-decoration-thickness:1px}
+article p{margin:8px 0 0;max-width:68ch}.d{font-size:14px;color:var(--dim)}.e{background:var(--note);padding:8px 12px;border-radius:4px;width:fit-content}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--dim)}footer p{max-width:75ch;margin:0}
+@media(max-width:600px){.rida{grid-template-columns:128px minmax(0,1fr)}.ots{padding-left:128px}article{grid-template-columns:minmax(0,1fr)}article>div:first-child b{display:inline;margin-right:8px}h3.o{font-size:22px}}
+</style></head><body>
+<header class="band"><div class="in"><h1>Tootlikkuse paberid</h1>
+<p>Mida IMF, Maailmapank, OECD, Euroopa Komisjon, JRC, Eesti Pank ja RePEci uudiskiri NEP-EFF tootlikkusest uut tõid. Ajajoonel on viimase ülevaate paberid; täidetud ring on olulisem paber.</p>
+<div id="joon" aria-hidden="true"></div></div></header>
+<main class="band"><div class="in">
+<div class="filter"><input id="otsing" type="search" aria-label="Otsi" placeholder="Otsi pealkirja, autori või sisu järgi">
+<div class="nupud" id="allikad" role="group" aria-label="Asutus"></div><div class="nupud" id="teemad" role="group" aria-label="Teema"></div>
+<p id="arv" role="status" class="d">Laen pabereid…</p></div>
+<div id="list"></div></div></main>
+<footer class="band"><div class="in"><p>Kokkuvõtted on koostanud Claude paberite annotatsioonide, mitte täistekstide põhjal. OECD paberitel annotatsioon allikas enamasti puudub, need on valitud pealkirja ja sarja järgi. Andmed: Crossref, World Bank Documents &amp; Reports ning RePEc (IDEAS ja NEP). RePEcist pärit paberitel on sageli teada ainult ilmumiskuu.</p></div></footer>
+<script type="module">
+const $=i=>document.getElementById(i), KUUD=['jaanuar','veebruar','märts','aprill','mai','juuni','juuli','august','september','oktoober','november','detsember'];
+const el=(t,txt,c)=>{const e=document.createElement(t);if(txt)e.textContent=txt;if(c)e.className=c;return e};
+const kp=s=>{const[a,k,p]=s.split('-');return p?`${+p}. ${KUUD[k-1]} ${a}`:k?`${KUUD[k-1]} ${a}`:a||'kuupäev teadmata'}, ms=s=>Date.parse(s)||0;
+const JARJ=['IMF','Maailmapank','OECD','Euroopa Komisjon','JRC','Eesti Pank','NEP-EFF'];
+const seis={q:'',allikas:'',teema:''};
+try{Object.assign(seis,JSON.parse(sessionStorage.getItem('filter')||'{}'))}catch{}
+let P=[];
+function joon(){
+  const uus=P.filter(p=>p.nadal===P[0].nadal), b=Math.max(...uus.map(p=>ms(p.kuupaev))), piir=b-45*864e5, a=Math.max(piir,Math.min(...uus.map(p=>ms(p.kuupaev)))), vanem=uus.some(p=>ms(p.kuupaev)<piir);
+  for(const n of JARJ.filter(n=>uus.some(p=>p.allikas===n))){
+    const r=el('div','','rida'),t=el('div','','telg'),g={};
+    for(const p of uus.filter(p=>p.allikas===n))(g[Math.max(a,ms(p.kuupaev))]??=[]).push(p);
+    for(const [d,ps] of Object.entries(g)){const i=el('i');i.style.left=(b>a?(d-a)/(b-a)*97:0)+'%';for(const p of ps)i.append(el('s','',p.oluline?'o':''));t.append(i)}
+    const m=Math.max(1,...Object.values(g).map(x=>x.length));r.style.minHeight=Math.max(44,m*16+14)+'px';
+    r.append(el('b',n),t);$('joon').append(r)}
+  const o=el('div','','ots'),f=x=>kp(new Date(x).toISOString().slice(0,10));o.append(el('span',(vanem?'enne ':'')+f(a)),el('span',b>a?f(b):''));$('joon').append(o)}
+function nupud(id,võti,väärtused){
+  $(id).replaceChildren(...['',...väärtused].map(v=>{const b=el('button',v||(võti==='allikas'?'Kõik asutused':'Kõik teemad'));b.type='button';b.setAttribute('aria-pressed',seis[võti]===v);b.onclick=()=>{seis[võti]=v;for(const x of $(id).children)x.setAttribute('aria-pressed',x===b);kuva()};return b}))}
+function paber(p){
+  const a=el('article'),v=el('div'),s=el('div'),h=el('h3','',p.oluline?'o':''),l=el('a',p.pealkiri);
+  if(/^https:\/\//.test(p.link))l.href=p.link;l.target='_blank';l.rel='noopener';h.append(l);
+  v.append(el('b',p.allikas),el('span',kp(p.kuupaev)));
+  s.append(h,el('p',p.kokkuvote||'Kokkuvõte pole allikas saadaval.',p.kokkuvote?'':'d'));
+  if(p.eesti)s.append(el('p','Eesti vaates: '+p.eesti,'e'));
+  s.append(el('p',[p.autorid,p.sari,p.teemad.join(', ')].filter(Boolean).join(' · '),'d'));a.append(v,s);return a}
+function kuva(){
+  try{sessionStorage.setItem('filter',JSON.stringify(seis))}catch{}
+  const q=seis.q.trim().toLowerCase();
+  const r=P.filter(p=>(!seis.allikas||p.allikas===seis.allikas)&&(!seis.teema||p.teemad.includes(seis.teema))&&(!q||[p.pealkiri,p.autorid,p.kokkuvote,p.eesti,p.sari].join(' ').toLowerCase().includes(q)));
+  $('arv').textContent=r.length?`Näitan ${r.length} paberit ${P.length}-st`:'Ühtegi paberit ei leitud. Proovi teist otsingut või vali kõik teemad.';
+  $('list').replaceChildren(...[...new Set(r.map(p=>p.nadal))].map(n=>{const s=el('section');s.append(el('h2','Ülevaade '+kp(n)),...r.filter(p=>p.nadal===n).map(paber));return s}))}
+try{
+  const v=await fetch('paberid.json');if(!v.ok)throw 0;P=await v.json();
+  P.sort((a,b)=>b.nadal.localeCompare(a.nadal)||b.oluline-a.oluline||b.kuupaev.localeCompare(a.kuupaev));
+  joon();nupud('allikad','allikas',JARJ.filter(n=>P.some(p=>p.allikas===n)));
+  nupud('teemad','teema',[...new Set(P.flatMap(p=>p.teemad))].sort((a,b)=>a.localeCompare(b,'et')));
+  $('otsing').value=seis.q;$('otsing').oninput=e=>{seis.q=e.target.value;kuva()};kuva();
+}catch(e){console.error(e);$('arv').textContent='Paberite laadimine ebaõnnestus. Laadi leht uuesti.'}
+</script></body></html>
