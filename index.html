@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="et"><head><meta charset="utf-8">
 <title>Tootlikkuse paberid</title>
-<meta name="claude:search" content="Eestikeelne ülevaade IMF-i, Maailmapanga, OECD, Euroopa Komisjoni, JRC, Eesti Panga, Productivity Institute'i, ETLA, LSE CEP-i, tootlikkuse nõukogude ja RePEci uutest tootlikkuse-teemalistest paberitest ning Swiss Inclusive Productivity Monitori soovitustest. Otsi, filtreeri asutuse ja teema järgi ning ava originaalid. Tumeroheline päis avaldamiste ajajoonega, all paberite nimekiri ülevaadete kaupa. Research paper digest, reading list, productivity literature tracker.">
+<meta name="claude:search" content="Eestikeelne ülevaade IMF-i, Maailmapanga, OECD, Euroopa Komisjoni, JRC, Eesti Panga, Arenguseire Keskuse, Productivity Institute'i, ETLA, LSE CEP-i, tootlikkuse nõukogude ja RePEci uutest tootlikkuse-teemalistest paberitest ning Swiss Inclusive Productivity Monitori soovitustest. Otsi, filtreeri asutuse ja teema järgi ning ava originaalid. Tumeroheline päis avaldamiste ajajoonega, all paberite nimekiri ülevaadete kaupa. Research paper digest, reading list, productivity literature tracker.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&family=Inter:wght@400;600&display=swap">
 <style>
@@ -34,19 +34,19 @@ footer{border-top:1px solid var(--line);font-size:14px;color:var(--dim)}footer p
 @media(max-width:600px){.rida{grid-template-columns:128px minmax(0,1fr)}.ots{padding-left:128px}article{grid-template-columns:minmax(0,1fr)}article>div:first-child b{display:inline;margin-right:8px}h3.o{font-size:22px}}
 </style></head><body>
 <header class="band"><div class="in"><h1>Tootlikkuse paberid</h1>
-<p>Mida rahvusvahelised organisatsioonid, uurimisinstituudid, Eesti Pank, tootlikkuse nõukogud ja valitud blogid tootlikkusest uut tõid. Ajajoonel on viimase ülevaate paberid; täidetud ring on olulisem paber.</p>
+<p>Mida rahvusvahelised organisatsioonid, uurimisinstituudid, Eesti Pank, Arenguseire Keskus, tootlikkuse nõukogud ja valitud blogid tootlikkusest uut tõid. Ajajoonel on viimase ülevaate paberid; täidetud ring on olulisem paber.</p>
 <div id="joon" aria-hidden="true"></div></div></header>
 <main class="band"><div class="in">
 <div class="filter"><input id="otsing" type="search" aria-label="Otsi" placeholder="Otsi pealkirja, autori või sisu järgi">
 <div class="nupud" id="allikad" role="group" aria-label="Asutus"></div><div class="nupud" id="teemad" role="group" aria-label="Teema"></div>
 <p id="arv" role="status" class="d">Laen pabereid…</p></div>
 <div id="list"></div></div></main>
-<footer class="band"><div class="in"><p>Kokkuvõtted on koostanud Claude paberite annotatsioonide, mitte täistekstide põhjal. OECD paberitel annotatsioon allikas enamasti puudub, need on valitud pealkirja ja sarja järgi. Andmed: Crossref, World Bank Documents &amp; Reports, RePEc (IDEAS ja NEP), The Productivity Institute, Austria, Iirimaa ja Läti tootlikkuse nõukogude lehed ning blogide uudisvood. Blogid on autorite arvamused ja analüüsid, mitte teaduspaberid. RePEcist pärit paberitel on sageli teada ainult ilmumiskuu. Swiss IP Monitori alt leiab paberid, mida soovitas <a style="color:inherit" href="https://incprodmonitor.substack.com/">Swiss Inclusive Productivity Monitor</a>; nende kokkuvõte võib põhineda monitori tutvustusel.</p></div></footer>
+<footer class="band"><div class="in"><p>Kokkuvõtted on koostanud Claude paberite annotatsioonide, mitte täistekstide põhjal. OECD paberitel annotatsioon allikas enamasti puudub, need on valitud pealkirja ja sarja järgi. Andmed: Crossref, World Bank Documents &amp; Reports, RePEc (IDEAS ja NEP), The Productivity Institute, Arenguseire Keskus, Austria, Iirimaa ja Läti tootlikkuse nõukogude lehed ning blogide uudisvood. Blogid on autorite arvamused ja analüüsid, mitte teaduspaberid. RePEcist pärit paberitel on sageli teada ainult ilmumiskuu. Swiss IP Monitori alt leiab paberid, mida soovitas <a style="color:inherit" href="https://incprodmonitor.substack.com/">Swiss Inclusive Productivity Monitor</a>; nende kokkuvõte võib põhineda monitori tutvustusel.</p></div></footer>
 <script type="module">
 const $=i=>document.getElementById(i), KUUD=['jaanuar','veebruar','märts','aprill','mai','juuni','juuli','august','september','oktoober','november','detsember'];
 const el=(t,txt,c)=>{const e=document.createElement(t);if(txt)e.textContent=txt;if(c)e.className=c;return e};
 const kp=s=>{const[a,k,p]=s.split('-');return p?`${+p}. ${KUUD[k-1]} ${a}`:k?`${KUUD[k-1]} ${a}`:a||'kuupäev teadmata'}, ms=s=>Date.parse(s)||0;
-const JARJ=['IMF','Maailmapank','OECD','Euroopa Komisjon','JRC','Eesti Pank','Productivity Institute','ETLA','LSE CEP','Tootlikkuse nõukogud','NEP-EFF','Swiss IP Monitor','Blogid'];
+const JARJ=['IMF','Maailmapank','OECD','Euroopa Komisjon','JRC','Eesti Pank','Arenguseire Keskus','Productivity Institute','ETLA','LSE CEP','Tootlikkuse nõukogud','NEP-EFF','Swiss IP Monitor','Blogid'];
 const seis={q:'',allikas:'',teema:''};
 try{Object.assign(seis,JSON.parse(sessionStorage.getItem('filter')||'{}'))}catch{}
 let P=[];
