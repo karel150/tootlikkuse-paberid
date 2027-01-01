@@ -33,6 +33,13 @@ def vanad_lingid(commit):
     return {p["link"] for p in json.loads(r.stdout.decode("utf-8"))}
 
 
+def torked():
+    """Allikad, mida robot sel korral täielikult lugeda ei saanud."""
+    f = Path("robot/kandidaadid.json")
+    seis = json.loads(f.read_text("utf-8")).get("allikad", {}) if f.exists() else {}
+    return [a for a, s in seis.items() if not s.startswith("ok")]
+
+
 def koosta(uued, kasutaja):
     n = len(uued)
     blogid = [p for p in uued if p["allikas"] == "Blogid"]
@@ -42,6 +49,8 @@ def koosta(uued, kasutaja):
     for nimi, hulk in (("Olulisemad", olulised), ("Muud asjakohased", muud), ("Blogid", blogid)):
         if hulk:
             osad.append(f"## {nimi}\n\n" + "\n".join(rida(p, nimi == "Olulisemad") for p in hulk))
+    if torked():
+        osad.append("Sel korral ei saanud täielikult lugeda: " + ohutu(", ".join(torked())) + ".")
     osad.append("Kokkuvõtted on koostanud Claude allikate annotatsioonide põhjal. Enne tsiteerimist ava originaal.")
     return "\n\n".join(osad) + "\n"
 
