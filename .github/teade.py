@@ -8,7 +8,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-LEHT = "https://karel150.github.io/tootlikkuse-paberid/"
+LEHT = "https://mkm-ee.github.io/tootlikkuse-paberid/"
 
 
 def ohutu(s):

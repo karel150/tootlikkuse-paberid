@@ -21,7 +21,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       REPO: ${{ github.repository }}
-      KASUTAJA: ${{ github.repository_owner }}
+      KASUTAJA: karel150
       SHA: ${{ github.sha }}
       VANA: ${{ inputs.vana || github.event.before }}
       PROOV: ${{ github.event_name == 'workflow_dispatch' && 'proov' || '' }}
