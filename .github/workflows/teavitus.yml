@@ -1,0 +1,40 @@
+name: Teavitus uutest paberitest
+
+on:
+  push:
+    branches: [main]
+    paths: [paberid.json]
+  workflow_dispatch:
+    inputs:
+      vana:
+        description: Commit, millega võrrelda (proovikirja jaoks)
+        required: true
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  teavita:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      KASUTAJA: ${{ github.repository_owner }}
+      SHA: ${{ github.sha }}
+      VANA: ${{ inputs.vana || github.event.before }}
+      PROOV: ${{ github.event_name == 'workflow_dispatch' && 'proov' || '' }}
+    steps:
+      - name: Koosta ja saada teade
+        run: |
+          set -euo pipefail
+          [[ "$VANA" =~ ^[0-9a-f]{7,40}$ ]] || { echo "Vigane commit"; exit 1; }
+          git clone -q "https://github.com/$REPO.git" repo
+          cd repo
+          git checkout -q "$SHA"
+          teade="$RUNNER_TEMP/teade.md"
+          python3 .github/teade.py "$VANA" "$KASUTAJA" "$teade" $PROOV
+          if [ -f "$teade" ]; then
+            gh issue create --repo "$REPO" --title "$(cat "$teade.pealkiri")" --body-file "$teade"
+          fi
